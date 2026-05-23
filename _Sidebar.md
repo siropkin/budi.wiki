@@ -7,22 +7,22 @@
 - [Design principles](https://github.com/siropkin/budi/blob/main/docs/design-principles.md)
 - [Statusline contract](https://github.com/siropkin/budi/blob/main/docs/statusline-contract.md)
 
-**Data & privacy**
+**ADRs — Data & privacy**
 - [[Cloud Data Contract and Privacy Boundary]]
 
-**Ingestion**
+**ADRs — Ingestion**
 - [[JSONL Tailing as Live Ingestion]]
 - [[Cursor Usage API Contract]]
 
-**Pricing**
+**ADRs — Pricing**
 - [[Model Pricing – Embedded Baseline and Runtime Refresh]]
 - [[Custom Team Pricing and Effective Cost]]
 
-**Provider contracts**
+**ADRs — Provider contracts**
 - [[Copilot Chat Data Contract]]
 - [[Copilot Chat – JetBrains Storage Contract]]
 
-**Still to write**
+**Operational references**
 - [[Daemon Lifecycle and Autostart]]
 - [[Provider Plugin Contract]]
 - [[Cloud Sync Mechanics]]

@@ -2,7 +2,7 @@
 
 > **budi** — local-first cost analytics for AI coding agents. Tracks tokens, costs, and usage per message across Claude Code, Cursor, Codex CLI, Copilot CLI, and Copilot Chat by tailing the JSONL transcripts those agents already write to disk. Optional cloud sync pushes pre-aggregated daily rollups to a team dashboard — prompts, code, and responses never leave the machine.
 
-This wiki is the durable design record for budi: architecture decisions and undocumented upstream contracts that need to outlive any single release. Implementation truth lives in the source code; product overview lives in [`README.md`](https://github.com/siropkin/budi/blob/main/README.md); the canonical AI-agent / architecture reference lives in [`SOUL.md`](https://github.com/siropkin/budi/blob/main/SOUL.md).
+This wiki is the durable design record for budi: architecture decisions, undocumented upstream contracts, and operational references that need to outlive any single release. Implementation truth lives in the source code; product overview lives in [`README.md`](https://github.com/siropkin/budi/blob/main/README.md); the canonical AI-agent / architecture reference lives in [`SOUL.md`](https://github.com/siropkin/budi/blob/main/SOUL.md).
 
 ## Where things live
 
@@ -30,7 +30,7 @@ This wiki is the durable design record for budi: architecture decisions and undo
 
 ## Architecture decisions
 
-Durable design records. Each page is a self-contained ADR with a "Last verified" date at the bottom. When a contract shifts, the ADR is amended in the same PR as the code change.
+Durable design records. Each ADR is a self-contained page with a "Last verified" date at the bottom. When a contract shifts, the ADR is amended in the same PR as the code change.
 
 ### Data, privacy, and identity
 
@@ -59,23 +59,25 @@ Durable design records. Each page is a self-contained ADR with a "Last verified"
 | [[Copilot Chat Data Contract]] | Copilot Chat (VS Code-family) transcript discovery, parsing across five envelope shapes and five token-key dispatches, model resolution, GitHub Billing API truth-up. (ADR-0092) |
 | [[Copilot Chat – JetBrains Storage Contract]] | JetBrains-specific Nitrite DB layout for Copilot Chat: phase 1 discovery (sessions table), phase 2 (token attribution). (ADR-0093) |
 
-## Still to write
+## Operational references
 
-Placeholders for ADRs the project keeps hitting in conversation but hasn't pinned yet. Each one is a wiki stub at the linked page with a short note on what it should cover.
+Reference docs that sit alongside the ADRs. Where ADRs pin *what was decided and why*, these pages document *how the system runs today* — install, sync, observability, release. Each one points at the relevant ADR for design rationale and at current source files for implementation truth.
 
-- [[Daemon Lifecycle and Autostart]] — launchd / systemd / Task Scheduler contracts, takeover behavior, version mismatch handling
-- [[Provider Plugin Contract]] — the `Provider` trait surface: `discover_files` / `parse_file` / `watch_roots` / `sync_direct`, how to add a new agent
-- [[Cloud Sync Mechanics]] — daemon-side worker loop, watermark/idempotency, retry/backoff, manual sync paths
-- [[Statusline Integration]] — the JSON shape, slot vocabulary, host- vs provider-scoped surfaces, install paths
-- [[Operations and Observability]] — Datadog index, OpsGenie recipient, Slack alert, SLOs (once cloud is GA)
-- [[Release and Versioning]] — release checklist, schema-version policy, embedded-manifest refresh, upgrade compatibility windows
+| | |
+|---|---|
+| [[Daemon Lifecycle and Autostart]] | The launchd / systemd / Task Scheduler contract, daemon ↔ CLI version contract, port-7878 takeover, offline behavior, failure-mode playbook. |
+| [[Provider Plugin Contract]] | The `Provider` trait surface, the shared enricher chain, the current set of five providers, the recipe for adding a sixth, and the privacy rules `parse_file` must uphold. |
+| [[Cloud Sync Mechanics]] | The daemon-side sync worker: watermark tracking, retry/backoff matrix, manual paths (`budi cloud sync` / `cloud status`), the five-state onboarding UX. |
+| [[Statusline Integration]] | The shared JSON contract across Claude Code, Cursor, VS Code, and the cloud dashboard. Two scopes (provider / host), slot vocabulary, install paths, render contract, state indicators. |
+| [[Operations and Observability]] | Local-side health: `budi doctor`'s three attribution checks, pricing observability, schema audit + repair, session vitals freshness, the e2e regression-guard discipline. Cloud-side ops surface (still being built). |
+| [[Release and Versioning]] | The tag-driven pipeline (stable vs rc), schema-version policy, dual-emit / dual-accept windows for cross-repo renames, upgrade-path compatibility guards, distribution channels. |
 
 ## How this wiki is organized
 
-- **One ADR per page.** ADRs are pinned to the v8.x architecture and amended in-place when their contract shifts. Amendments land at the top of the page as banners; superseded ADRs are marked, not deleted.
-- **Cross-ADR links use wiki-link syntax** (`[[Page Name]]`) so they survive page renames. Links to in-repo files use absolute GitHub URLs against `main`.
-- **Issue and PR references** are full GitHub URLs (`#NNN` rendered with `https://github.com/siropkin/budi/issues/NNN`) so they keep working when opened from a clone of the wiki.
+- **ADRs are pinned to the v8.x architecture** and amended in-place when their contract shifts. Amendments land at the top of the page as banners; superseded ADRs are marked, not deleted.
+- **Reference docs are a layer on top.** When the underlying ADR is amended, the reference doc that depends on it gets revisited in the same PR.
+- **Cross-page links use wiki-link syntax** (`[[Page Name]]`) so they survive page renames. Links to in-repo files use absolute GitHub URLs against `main`.
+- **Issue and PR references** are full GitHub URLs (`#NNN` → `https://github.com/siropkin/budi/issues/NNN`) so they work when opened from a clone of the wiki.
 - **"Last verified against code on YYYY-MM-DD"** at the bottom of each ADR is the trustworthiness marker. If you're reading an ADR whose "Last verified" is more than ~3 months old, treat the details as a starting point and confirm against current source.
-- **Per-page status banners** at the top of each ADR carry amendment history, supersession links, and any drift notes.
 
 ADRs 0081, 0082, 0086, 0088 are historical (pre-tailer pivot). They lived in the in-tree `docs/adr/` directory that was retired in v8.3.0. Where this wiki references them, the reference is to capture history — those ADRs are not authoritative for current behavior.
