@@ -5,7 +5,7 @@
 - **Issue**: [#725](https://github.com/siropkin/budi/issues/725)
 - **Epic**: [#724](https://github.com/siropkin/budi/issues/724)
 - **Milestone**: 8.4.3
-- **Amends**: [ADR-0091](./0091-model-pricing-manifest-source-of-truth.md) §5 (history immutability is rescoped to a new `_ingested` column; a new Rule D defines effective-cost recompute on `_effective`); [ADR-0083](./0083-cloud-ingest-identity-and-privacy-contract.md) §Neutral (outbound-network surface gains one additional destination, `GET app.getbudi.dev/v1/pricing/active`)
+- **Amends**: [ADR-0091](Model-Pricing-%E2%80%93-Embedded-Baseline-and-Runtime-Refresh) §5 (history immutability is rescoped to a new `_ingested` column; a new Rule D defines effective-cost recompute on `_effective`); [ADR-0083](Cloud-Data-Contract-and-Privacy-Boundary) §Neutral (outbound-network surface gains one additional destination, `GET app.getbudi.dev/v1/pricing/active`)
 
 ## Context
 
@@ -268,10 +268,10 @@ Until every bullet above is demonstrable, the status stays `Proposed`. [#733](ht
 
 ## References
 
-- [ADR-0083: Cloud Ingest, Identity, and Privacy Contract](./0083-cloud-ingest-identity-and-privacy-contract.md) (amended by this ADR, §Neutral)
-- [ADR-0086: Extraction Boundaries for budi-cursor and budi-cloud](./0086-extraction-boundaries.md)
-- [ADR-0088: 8.x Local-Developer-First Product Contract](./0088-8x-local-developer-first-product-contract.md)
-- [ADR-0091: Model Pricing via Embedded Baseline + LiteLLM Runtime Refresh](./0091-model-pricing-manifest-source-of-truth.md) (amended by this ADR, §5 Rule D)
+- [ADR-0083: Cloud Ingest, Identity, and Privacy Contract](Cloud-Data-Contract-and-Privacy-Boundary) (amended by this ADR, §Neutral)
+- ADR-0086: Extraction Boundaries for budi-cursor and budi-cloud
+- ADR-0088: 8.x Local-Developer-First Product Contract
+- [ADR-0091: Model Pricing via Embedded Baseline + LiteLLM Runtime Refresh](Model-Pricing-%E2%80%93-Embedded-Baseline-and-Runtime-Refresh) (amended by this ADR, §5 Rule D)
 - [#724](https://github.com/siropkin/budi/issues/724) — epic
 - [#725](https://github.com/siropkin/budi/issues/725) — this ADR
 - [#726](https://github.com/siropkin/budi/issues/726) – [#733](https://github.com/siropkin/budi/issues/733) — implementation tickets
@@ -279,3 +279,4 @@ Until every bullet above is demonstrable, the status stays `Proposed`. [#733](ht
 ---
 
 *Last verified against code on 2026-05-14.*
+*Wiki cross-references audited on 2026-05-23 — broken relative paths from the retired in-tree `docs/adr/` directory were rewritten to wiki links; references to historical ADRs 0081 / 0082 / 0086 / 0088 were left as plain text. Content claims against current source were not re-verified in this pass.*

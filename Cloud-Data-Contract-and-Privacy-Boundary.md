@@ -1,14 +1,14 @@
 # ADR-0083: Cloud Ingest, Identity, and Privacy Contract
 
 - **Date**: 2026-04-10
-- **Status**: Accepted (amended by [ADR-0091](./0091-model-pricing-manifest-source-of-truth.md), [ADR-0094](./0094-custom-team-pricing-and-effective-cost-recalculation.md), and the 2026-05-15 org→workspace rename — see banners)
+- **Status**: Accepted (amended by [ADR-0091](Model-Pricing-%E2%80%93-Embedded-Baseline-and-Runtime-Refresh), [ADR-0094](Custom-Team-Pricing-and-Effective-Cost), and the 2026-05-15 org→workspace rename — see banners)
 - **Issue**: [#83](https://github.com/siropkin/budi/issues/83)
 - **Milestone**: 8.0.0
-- **Depends on**: [ADR-0082](./0082-proxy-compatibility-matrix-and-gateway-contract.md)
+- **Depends on**: ADR-0082
 
-> **Amended by [ADR-0091](./0091-model-pricing-manifest-source-of-truth.md) (2026-04-21), §Neutral.** Budi's permitted outbound-network surface is extended by exactly one additional destination: an anonymous HTTPS `GET` to `https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json` issued by the daemon-side pricing refresher. The request carries no user content, no identifiers, and no headers beyond the standard `User-Agent` / `Accept` pair. Operator opt-out is `BUDI_PRICING_REFRESH=0`. The user-data privacy contract defined in §1 of this ADR is unchanged.
+> **Amended by [ADR-0091](Model-Pricing-%E2%80%93-Embedded-Baseline-and-Runtime-Refresh) (2026-04-21), §Neutral.** Budi's permitted outbound-network surface is extended by exactly one additional destination: an anonymous HTTPS `GET` to `https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json` issued by the daemon-side pricing refresher. The request carries no user content, no identifiers, and no headers beyond the standard `User-Agent` / `Accept` pair. Operator opt-out is `BUDI_PRICING_REFRESH=0`. The user-data privacy contract defined in §1 of this ADR is unchanged.
 
-> **Amended by [ADR-0094](./0094-custom-team-pricing-and-effective-cost-recalculation.md) (2026-05-11), §Neutral.** The permitted outbound-network surface gains one additional destination: an authenticated HTTPS `GET` to `https://app.getbudi.dev/v1/pricing/active` (Bearer-authed with the same `budi_<key>` token as `POST /v1/ingest`). The request carries no user content; the response carries the calling org's negotiated price list (a small JSON document of rates) — not per-user data, no rollups, no token counts. Operator opt-out is the existing `BUDI_PRICING_REFRESH=0` env switch (one switch governs both the LiteLLM manifest refresh and the team-pricing pull). The user-data privacy contract defined in §1 of this ADR is unchanged.
+> **Amended by [ADR-0094](Custom-Team-Pricing-and-Effective-Cost) (2026-05-11), §Neutral.** The permitted outbound-network surface gains one additional destination: an authenticated HTTPS `GET` to `https://app.getbudi.dev/v1/pricing/active` (Bearer-authed with the same `budi_<key>` token as `POST /v1/ingest`). The request carries no user content; the response carries the calling org's negotiated price list (a small JSON document of rates) — not per-user data, no rollups, no token counts. Operator opt-out is the existing `BUDI_PRICING_REFRESH=0` env switch (one switch governs both the LiteLLM manifest refresh and the team-pricing pull). The user-data privacy contract defined in §1 of this ADR is unchanged.
 
 > **Amended 2026-05-15 (#836), §2 — `org_id` → `workspace_id` rename.** The cloud dashboard renamed the per-team identifier from "Organization" to "Workspace" (siropkin/budi-cloud#315 / #320). The daemon side mirrors that rename across code identifiers, CLI flags, config keys, and the ingest wire format. To avoid a forced cross-repo cutover, the daemon enters a **dual-emit / dual-accept** deprecation window:
 >
@@ -460,3 +460,4 @@ New env vars:
 ---
 
 *Last verified against code on 2026-05-14.*
+*Wiki cross-references audited on 2026-05-23 — broken relative paths from the retired in-tree `docs/adr/` directory were rewritten to wiki links; references to historical ADRs 0081 / 0082 / 0086 / 0088 were left as plain text. Content claims against current source were not re-verified in this pass.*

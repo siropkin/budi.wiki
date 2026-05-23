@@ -1,0 +1,1 @@
+[budi](https://github.com/siropkin/budi) · [Issues](https://github.com/siropkin/budi/issues) · [Releases](https://github.com/siropkin/budi/releases) · [app.getbudi.dev](https://app.getbudi.dev) · [getbudi.dev](https://getbudi.dev)

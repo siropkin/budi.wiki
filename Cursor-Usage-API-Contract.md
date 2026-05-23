@@ -4,7 +4,7 @@
 - **Status**: Accepted
 - **Issue**: [#365](https://github.com/siropkin/budi/issues/365) — promoted from `docs/research/cursor-usage-api.md` as part of the v8.3.0 `docs/` + `scripts/` audit
 - **Milestone**: 8.3.0 (epic: [#436](https://github.com/siropkin/budi/issues/436))
-- **Related**: [ADR-0089 §7](./0089-reverse-proxy-first-jsonl-tailing-as-sole-live-path.md) (Cursor Usage API lag verdict, [#321](https://github.com/siropkin/budi/issues/321)), [ADR-0083](./0083-cloud-ingest-identity-and-privacy-contract.md) §Neutral (outbound-network surface)
+- **Related**: [ADR-0089 §7](JSONL-Tailing-as-Live-Ingestion) (Cursor Usage API lag verdict, [#321](https://github.com/siropkin/budi/issues/321)), [ADR-0083](Cloud-Data-Contract-and-Privacy-Boundary) §Neutral (outbound-network surface)
 - **Supersedes**: `docs/research/cursor-usage-api.md` (2026-03-25 research note; content folded into this ADR)
 
 ## Context
@@ -88,7 +88,7 @@ Required headers (CSRF protection — Cloudflare rejects otherwise):
 
 ### 3. Privacy surface
 
-This is the only outbound HTTPS call the Cursor provider makes during historical import. The request carries the user's own auth token to Cursor's own servers — no Budi-owned infrastructure sits between the client and Cursor. The ingested rows carry `repo_id` hashes (not raw paths) per [ADR-0083 §6](./0083-cloud-ingest-identity-and-privacy-contract.md), and the tokens / cost fields are what Cursor already bills the user for. No new privacy obligations.
+This is the only outbound HTTPS call the Cursor provider makes during historical import. The request carries the user's own auth token to Cursor's own servers — no Budi-owned infrastructure sits between the client and Cursor. The ingested rows carry `repo_id` hashes (not raw paths) per [ADR-0083 §6](Cloud-Data-Contract-and-Privacy-Boundary), and the tokens / cost fields are what Cursor already bills the user for. No new privacy obligations.
 
 ### 4. Caveats
 
@@ -104,7 +104,7 @@ These are the known failure modes and limits observed during the 2026-03-25 veri
 
 ### 5. Lag characterization
 
-The numeric verdict for Cursor Usage API lag ships as a [comment on #321](https://github.com/siropkin/budi/issues/321#issuecomment-4275063605) and is summarized in [ADR-0089 §7](./0089-reverse-proxy-first-jsonl-tailing-as-sole-live-path.md). In short: events appear on the endpoint within a few minutes of the wire call in the common case, with tail latency that can stretch to hours under load. The live-path contract in ADR-0089 accepts this lag as a Cursor-specific tax; Budi's statusline and vitals flag Cursor sessions with a `(Cursor: usage API lag)` footnote when the most-recent Cursor event is older than the most-recent transcript event.
+The numeric verdict for Cursor Usage API lag ships as a [comment on #321](https://github.com/siropkin/budi/issues/321#issuecomment-4275063605) and is summarized in [ADR-0089 §7](JSONL-Tailing-as-Live-Ingestion). In short: events appear on the endpoint within a few minutes of the wire call in the common case, with tail latency that can stretch to hours under load. The live-path contract in ADR-0089 accepts this lag as a Cursor-specific tax; Budi's statusline and vitals flag Cursor sessions with a `(Cursor: usage API lag)` footnote when the most-recent Cursor event is older than the most-recent transcript event.
 
 The measurement instrument lives at `scripts/research/cursor_usage_api_lag.sh` per the [#407](https://github.com/siropkin/budi/issues/407) carve-out to the docs/research discipline rule. Operator-only measurement scripts that are load-bearing for an ADR may stay in `scripts/research/`; narrative output belongs in the wiki or a durable issue comment.
 
@@ -148,3 +148,4 @@ Reference implementation: [`getagentseal/codeburn`](https://github.com/getagents
 ---
 
 *Last verified against code on 2026-05-14.*
+*Wiki cross-references audited on 2026-05-23 — broken relative paths from the retired in-tree `docs/adr/` directory were rewritten to wiki links; references to historical ADRs 0081 / 0082 / 0086 / 0088 were left as plain text. Content claims against current source were not re-verified in this pass.*

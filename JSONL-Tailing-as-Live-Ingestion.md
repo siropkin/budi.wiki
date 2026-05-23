@@ -5,8 +5,8 @@
 - **Accepted on**: 2026-04-18 (promotion criteria below all satisfied; recorded in [#356](https://github.com/siropkin/budi/issues/356) R1.7 docs review pass)
 - **Issue**: [#317](https://github.com/siropkin/budi/issues/317)
 - **Milestone**: 8.2.0 (epic: [#316](https://github.com/siropkin/budi/issues/316))
-- **Supersedes**: [ADR-0082](./0082-proxy-compatibility-matrix-and-gateway-contract.md)
-- **Amends**: [ADR-0081](./0081-product-contract-and-deprecation-policy.md) §Provider System, [ADR-0088](./0088-8x-local-developer-first-product-contract.md) §2 and §5
+- **Supersedes**: ADR-0082
+- **Amends**: ADR-0081 §Provider System, ADR-0088 §2 and §5
 
 ## Context
 
@@ -187,11 +187,11 @@ The 8.2 R2 proxy-removal work is unblocked once the R1 exit gate ([#362](https:/
 
 ## References
 
-- [ADR-0081: Product Contract and Deprecation Policy](./0081-product-contract-and-deprecation-policy.md)
-- [ADR-0082: Proxy Compatibility Matrix and Gateway Contract](./0082-proxy-compatibility-matrix-and-gateway-contract.md) (superseded by this ADR)
-- [ADR-0083: Cloud Ingest Identity and Privacy Contract](./0083-cloud-ingest-identity-and-privacy-contract.md)
-- [ADR-0086: Extraction Boundaries](./0086-extraction-boundaries.md)
-- [ADR-0088: 8.x Local-Developer-First Product Contract](./0088-8x-local-developer-first-product-contract.md) (amended by this ADR)
+- ADR-0081: Product Contract and Deprecation Policy
+- ADR-0082: Proxy Compatibility Matrix and Gateway Contract (superseded by this ADR)
+- [ADR-0083: Cloud Ingest Identity and Privacy Contract](Cloud-Data-Contract-and-Privacy-Boundary)
+- ADR-0086: Extraction Boundaries
+- ADR-0088: 8.x Local-Developer-First Product Contract (amended by this ADR)
 - [#316](https://github.com/siropkin/budi/issues/316) — 8.2.0 Invisible Budi epic
 - [#317](https://github.com/siropkin/budi/issues/317) — this ADR's tracking issue
 - [#201](https://github.com/siropkin/budi/issues/201) — 8.1.0 epic (must ship before 8.2 work starts)
@@ -200,3 +200,4 @@ The 8.2 R2 proxy-removal work is unblocked once the R1 exit gate ([#362](https:/
 ---
 
 *Last verified against code on 2026-05-14.*
+*Wiki cross-references audited on 2026-05-23 — broken relative paths from the retired in-tree `docs/adr/` directory were rewritten to wiki links; references to historical ADRs 0081 / 0082 / 0086 / 0088 were left as plain text. Content claims against current source were not re-verified in this pass.*

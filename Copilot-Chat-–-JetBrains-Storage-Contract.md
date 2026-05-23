@@ -4,7 +4,7 @@
 - **Status**: Accepted
 - **Issue**: [#716](https://github.com/siropkin/budi/issues/716)
 - **Milestone**: 8.4.3
-- **Related**: [ADR-0092](./0092-copilot-chat-data-contract.md) (Copilot Chat data contract — this ADR amends §2.1 by adding a JetBrains host class), [ADR-0088](./0088-8x-local-developer-first-product-contract.md) §7 (host-scoped vs. provider-scoped surfaces)
+- **Related**: [ADR-0092](Copilot-Chat-Data-Contract) (Copilot Chat data contract — this ADR amends §2.1 by adding a JetBrains host class), ADR-0088 §7 (host-scoped vs. provider-scoped surfaces)
 
 ## Context
 
@@ -228,3 +228,4 @@ A `retire-with: #789` comment promises:
 ---
 
 *Last verified against code on 2026-05-14.*
+*Wiki cross-references audited on 2026-05-23 — broken relative paths from the retired in-tree `docs/adr/` directory were rewritten to wiki links; references to historical ADRs 0081 / 0082 / 0086 / 0088 were left as plain text. Content claims against current source were not re-verified in this pass.*

@@ -4,7 +4,7 @@
 - **Status**: Accepted
 - **Issue**: [#649](https://github.com/siropkin/budi/issues/649)
 - **Milestone**: 8.4.0 (epic: [#647](https://github.com/siropkin/budi/issues/647))
-- **Related**: [ADR-0088 §7](./0088-8x-local-developer-first-product-contract.md) (host-scoped vs. provider-scoped surfaces, amended in [#648](https://github.com/siropkin/budi/issues/648)), [ADR-0089](./0089-reverse-proxy-first-jsonl-tailing-as-sole-live-path.md) (local-tail-first live-path contract), [ADR-0090](./0090-cursor-usage-api-contract.md) (Cursor Usage API contract — direct precedent for this ADR), [ADR-0091](./0091-model-pricing-manifest-source-of-truth.md) (pricing manifest used to dollarize tailed tokens)
+- **Related**: ADR-0088 §7 (host-scoped vs. provider-scoped surfaces, amended in [#648](https://github.com/siropkin/budi/issues/648)), [ADR-0089](JSONL-Tailing-as-Live-Ingestion) (local-tail-first live-path contract), [ADR-0090](Cursor-Usage-API-Contract) (Cursor Usage API contract — direct precedent for this ADR), [ADR-0091](Model-Pricing-%E2%80%93-Embedded-Baseline-and-Runtime-Refresh) (pricing manifest used to dollarize tailed tokens)
 
 ## Context
 
@@ -301,11 +301,11 @@ Both modules must reference this ADR at the top of the file. When upstream ships
 
 ## References
 
-- [ADR-0083: Cloud Ingest Identity and Privacy Contract](./0083-cloud-ingest-identity-and-privacy-contract.md) (amended by §4 — Billing API destination added to permitted outbound list)
-- [ADR-0088: 8.x Local-Developer-First Product Contract](./0088-8x-local-developer-first-product-contract.md) §7 (host-scoped vs. provider-scoped surfaces, amended in [#648](https://github.com/siropkin/budi/issues/648))
-- [ADR-0089: JSONL Tailing as Sole Live Path](./0089-reverse-proxy-first-jsonl-tailing-as-sole-live-path.md)
-- [ADR-0090: Cursor Usage API Contract](./0090-cursor-usage-api-contract.md) — direct precedent for this ADR's pattern (pin an undocumented contract, amend in lockstep with the parser)
-- [ADR-0091: Model Pricing Manifest Source of Truth](./0091-model-pricing-manifest-source-of-truth.md) — `pricing::lookup` is what dollarizes locally-tailed Copilot Chat tokens (§2.5)
+- [ADR-0083: Cloud Ingest Identity and Privacy Contract](Cloud-Data-Contract-and-Privacy-Boundary) (amended by §4 — Billing API destination added to permitted outbound list)
+- ADR-0088: 8.x Local-Developer-First Product Contract §7 (host-scoped vs. provider-scoped surfaces, amended in [#648](https://github.com/siropkin/budi/issues/648))
+- [ADR-0089: JSONL Tailing as Sole Live Path](JSONL-Tailing-as-Live-Ingestion)
+- [ADR-0090: Cursor Usage API Contract](Cursor-Usage-API-Contract) — direct precedent for this ADR's pattern (pin an undocumented contract, amend in lockstep with the parser)
+- [ADR-0091: Model Pricing Manifest Source of Truth](Model-Pricing-%E2%80%93-Embedded-Baseline-and-Runtime-Refresh) — `pricing::lookup` is what dollarizes locally-tailed Copilot Chat tokens (§2.5)
 - [#647](https://github.com/siropkin/budi/issues/647) — 8.4.0 epic
 - [#649](https://github.com/siropkin/budi/issues/649) — this ADR's tracking issue
 - [#650](https://github.com/siropkin/budi/issues/650) — R1.3, multi-provider statusline endpoint that aggregates across `copilot_chat`
@@ -316,3 +316,4 @@ Both modules must reference this ADR at the top of the file. When upstream ships
 ---
 
 *Last verified against code on 2026-05-14.*
+*Wiki cross-references audited on 2026-05-23 — broken relative paths from the retired in-tree `docs/adr/` directory were rewritten to wiki links; references to historical ADRs 0081 / 0082 / 0086 / 0088 were left as plain text. Content claims against current source were not re-verified in this pass.*
