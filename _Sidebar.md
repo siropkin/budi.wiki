@@ -17,6 +17,7 @@
 **ADRs — Pricing**
 - [[Model Pricing – Embedded Baseline and Runtime Refresh]]
 - [[Custom Team Pricing and Effective Cost]]
+- [[Codex Cost Model – Marginal-Token Counting]]
 
 **ADRs — Provider contracts**
 - [[Copilot Chat Data Contract]]
