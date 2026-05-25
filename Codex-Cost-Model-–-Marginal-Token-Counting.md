@@ -1,4 +1,4 @@
-# ADR-0095: Codex Cost Model — Marginal-Token Counting
+# Codex Cost Model — Marginal-Token Counting
 
 - **Date**: 2026-05-25
 - **Status**: Accepted
@@ -59,7 +59,7 @@ Option 3 from the issue ("both, with `--cost-model` flag") is rejected. There is
 
 ### 3. Existing data requires re-import
 
-Rows already ingested with the double-counted cost are stored with `cost_cents_ingested` reflecting the buggy calculation. Per ADR-0091 §5 Rule B, known-at-the-time rows are never automatically rewritten. Users who want corrected historical Codex costs should run `budi db import --force` after upgrading.
+Rows already ingested with the double-counted cost are stored with `cost_cents_ingested` reflecting the buggy calculation. Per the [[Model Pricing – Embedded Baseline and Runtime Refresh]] §5 Rule B, known-at-the-time rows are never automatically rewritten. Users who want corrected historical Codex costs should run `budi db import --force` after upgrading.
 
 ## Consequences
 
@@ -85,7 +85,7 @@ Any provider whose upstream API reports `input_tokens` inclusive of `cached_inpu
 
 ## References
 
-- [ADR-0091](Model-Pricing-%E2%80%93-Embedded-Baseline-and-Runtime-Refresh): pricing manifest and immutability rules
+- [[Model Pricing – Embedded Baseline and Runtime Refresh]]: pricing manifest and immutability rules
 - [[Provider Plugin Contract]]: provider shape contract
 - `tmp-research/ccusage-output-comparison.md`: the head-to-head comparison that surfaced the discrepancy
 
